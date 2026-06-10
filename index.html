@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta id="metaDesc" name="description" content="Помощник СоцФонда — онлайн-услуги социального фонда: заявки, запись, статус, документы, AI-консультант." />
+  <title>Помощник СоцФонда</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-bg" aria-hidden="true">
+    <span class="app-bg__blob app-bg__blob--1"></span>
+    <span class="app-bg__blob app-bg__blob--2"></span>
+  </div>
+
+  <a href="#main" class="skip-link" data-i18n="skip_link">Перейти к содержимому</a>
+
+  <header class="header">
+    <div class="container header__inner">
+      <a href="#home" class="logo" data-nav="home">
+        <i class="fa-solid fa-hand-holding-heart logo__icon" aria-hidden="true"></i>
+        <span data-i18n="logo_text">Помощник СоцФонда</span>
+      </a>
+      <div class="lang-switch" role="group" aria-label="" data-i18n-aria-label="lang_switch_aria">
+        <button type="button" class="lang-switch__btn lang-switch__btn--active" data-lang="ru" id="langRu" aria-pressed="true" title="Русский">RU</button>
+        <button type="button" class="lang-switch__btn" data-lang="ky" id="langKy" aria-pressed="false" title="Кыргызча">KY</button>
+      </div>
+      <button type="button" class="nav-toggle" id="navToggle" data-i18n-aria-label="nav_toggle_aria" aria-label="Меню" aria-expanded="false" aria-controls="mainNav"></button>
+      <nav class="nav" id="mainNav" data-i18n-aria-label="nav_main_aria" aria-label="Основная навигация">
+        <a href="#home" data-nav="home" data-i18n="nav_home">Главная</a>
+        <a href="#eservices" data-nav="eservices" data-i18n="nav_eservices">Электронные услуги</a>
+        <a href="#calculator" data-nav="calculator" data-i18n="nav_calculator">Калькулятор</a>
+        <a href="#documents" data-nav="documents" data-i18n="nav_documents">Документы</a>
+        <a href="#ai" data-nav="ai" data-i18n="nav_ai">AI-консультант</a>
+        <a href="#admin" data-nav="admin" data-i18n="nav_admin">Админ</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- 1. Главная -->
+    <section id="home" class="section section--active" aria-labelledby="home-title">
+      <div class="container">
+        <div class="hero">
+          <p class="hero__badge" data-i18n="hero_badge">MVP+ · Социальный фонд</p>
+          <h1 id="home-title" data-i18n="hero_title">Услуги Социального фонда онлайн</h1>
+          <p class="hero__lead" data-i18n="hero_lead">
+            Проверьте заявку, запишитесь на приём, узнайте список документов или задайте вопрос AI-помощнику — в одном окне.
+          </p>
+          <div class="hero__actions">
+            <button type="button" class="btn btn--primary" data-nav="status">
+              <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+              <span data-i18n="btn_check_status">Проверить статус заявки</span>
+            </button>
+            <button type="button" class="btn btn--secondary" data-nav="booking">
+              <i class="fa-solid fa-calendar-plus" aria-hidden="true"></i>
+              <span data-i18n="btn_book">Записаться на приём</span>
+            </button>
+            <button type="button" class="btn btn--outline" data-nav="documents">
+              <i class="fa-solid fa-file-lines" aria-hidden="true"></i>
+              <span data-i18n="btn_docs">Узнать список документов</span>
+            </button>
+            <button type="button" class="btn btn--outline" data-nav="calculator">
+              <i class="fa-solid fa-calculator" aria-hidden="true"></i>
+              <span data-i18n="btn_calculator">Калькулятор пенсии</span>
+            </button>
+            <button type="button" class="btn btn--outline" data-nav="ai">
+              <i class="fa-solid fa-robot" aria-hidden="true"></i>
+              <span data-i18n="btn_ai_q">Задать вопрос (AI)</span>
+            </button>
+          </div>
+          <div class="hero__cards">
+            <article class="mini-card">
+              <i class="fa-solid fa-laptop-file mini-card__icon" aria-hidden="true"></i>
+              <h3 data-i18n="mini_eservices_h">Электронные услуги</h3>
+              <p data-i18n="mini_eservices_p">Заявления, очередь, статус, справки и жалобы онлайн.</p>
+              <button type="button" class="btn btn--link" data-nav="eservices"><span data-i18n="mini_eservices_btn">Открыть →</span></button>
+            </article>
+            <article class="mini-card">
+              <i class="fa-solid fa-id-card mini-card__icon" aria-hidden="true"></i>
+              <h3 data-i18n="mini_cabinet_h">Личный кабинет</h3>
+              <p data-i18n="mini_cabinet_p">Вход по имени — ваши заявки и история.</p>
+              <button type="button" class="btn btn--link" data-nav="cabinet"><span data-i18n="mini_cabinet_btn">Открыть →</span></button>
+            </article>
+            <article class="mini-card">
+              <i class="fa-solid fa-users-line mini-card__icon" aria-hidden="true"></i>
+              <h3 data-i18n="mini_queue_h">Электронная очередь</h3>
+              <p data-i18n="mini_queue_p">Все записи и место в очереди — в разделе «Статус».</p>
+              <button type="button" class="btn btn--link" data-nav="status"><span data-i18n="mini_queue_btn">Перейти →</span></button>
+            </article>
+            <article class="mini-card">
+              <i class="fa-solid fa-piggy-bank mini-card__icon" aria-hidden="true"></i>
+              <h3 data-i18n="mini_savings_h">Пенсионные накопления</h3>
+              <p data-i18n="mini_savings_p">Калькулятор, выписка и история взносов.</p>
+              <button type="button" class="btn btn--link" data-nav="savings"><span data-i18n="mini_savings_btn">Открыть →</span></button>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Электронные услуги -->
+    <section id="eservices" class="section" hidden aria-labelledby="eservices-title">
+      <div class="container container--wide">
+        <header class="eservices-hero">
+          <p class="eservices-hero__badge"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> <span data-i18n="eservices_badge">Официальные услуги · Соцфонд КР</span></p>
+          <h2 id="eservices-title"><i class="fa-solid fa-laptop-file" aria-hidden="true"></i> <span data-i18n="eservices_title">Электронные услуги</span></h2>
+          <p class="section__desc" data-i18n="eservices_lead">Государственные услуги Соцфонда в цифровом формате — подача заявлений, запись, статус, справки и обращения.</p>
+        </header>
+
+        <div class="eservices-grid">
+          <article class="eservice-card glass">
+            <div class="eservice-card__icon" aria-hidden="true"><i class="fa-solid fa-file-signature"></i></div>
+            <h3 data-i18n="eservices_app_title">Подача заявления онлайн</h3>
+            <p data-i18n="eservices_app_desc">Оформите заявление на пенсию, пособие или другую услугу пошагово.</p>
+            <button type="button" class="btn btn--primary btn--sm" data-eservice="application"><span data-i18n="eservices_btn_open">Перейти</span></button>
+          </article>
+          <article class="eservice-card glass">
+            <div class="eservice-card__icon eservice-card__icon--queue" aria-hidden="true"><i class="fa-solid fa-users-line"></i></div>
+            <h3 data-i18n="eservices_queue_title">Запись в очередь</h3>
+            <p data-i18n="eservices_queue_desc">Выберите отделение, дату и время визита — получите талон.</p>
+            <button type="button" class="btn btn--primary btn--sm" data-eservice="queue"><span data-i18n="eservices_btn_open">Перейти</span></button>
+          </article>
+          <article class="eservice-card glass">
+            <div class="eservice-card__icon eservice-card__icon--status" aria-hidden="true"><i class="fa-solid fa-magnifying-glass"></i></div>
+            <h3 data-i18n="eservices_status_title">Проверка статуса заявки</h3>
+            <p data-i18n="eservices_status_desc">Узнайте статус обработки по номеру SF-2026-XXXX и место в очереди.</p>
+            <button type="button" class="btn btn--primary btn--sm" data-eservice="status"><span data-i18n="eservices_btn_open">Перейти</span></button>
+          </article>
+          <article class="eservice-card glass">
+            <div class="eservice-card__icon eservice-card__icon--cert" aria-hidden="true"><i class="fa-solid fa-file-lines"></i></div>
+            <h3 data-i18n="eservices_cert_title">Заказ справки</h3>
+            <p data-i18n="eservices_cert_desc">Закажите справку о размере пенсии, стаже или доходах.</p>
+            <button type="button" class="btn btn--primary btn--sm" data-eservice="certificate"><span data-i18n="eservices_btn_open">Перейти</span></button>
+          </article>
+          <article class="eservice-card glass">
+            <div class="eservice-card__icon eservice-card__icon--complaint" aria-hidden="true"><i class="fa-solid fa-comment-dots"></i></div>
+            <h3 data-i18n="eservices_complaint_title">Подача жалобы</h3>
+            <p data-i18n="eservices_complaint_desc">Направьте обращение по решению или действию Соцфонда.</p>
+            <button type="button" class="btn btn--outline btn--sm" data-eservice="complaint"><span data-i18n="eservices_btn_complaint">Подать жалобу</span></button>
+          </article>
+        </div>
+
+        <div class="card glass eservices-complaint" id="eserviceComplaintBlock">
+          <h3 class="card__title"><i class="fa-solid fa-comment-dots" aria-hidden="true"></i> <span data-i18n="eservices_complaint_form_title">Форма подачи жалобы</span></h3>
+          <p class="section__desc" data-i18n="eservices_complaint_hint">Демо-режим: обращение сохраняется в браузере и не отправляется в Соцфонд.</p>
+          <form id="eserviceComplaintForm" class="eservices-complaint__form" novalidate>
+            <div class="eservices-complaint__grid">
+              <div>
+                <label class="label" for="ecName" data-i18n="eservices_complaint_name">ФИО</label>
+                <input type="text" id="ecName" class="input" required autocomplete="name" />
+              </div>
+              <div>
+                <label class="label" for="ecPhone" data-i18n="eservices_complaint_phone">Телефон</label>
+                <input type="tel" id="ecPhone" class="input" required inputmode="tel" placeholder="+996 555 123 456" />
+              </div>
+              <div class="eservices-complaint__full">
+                <label class="label" for="ecSubject" data-i18n="eservices_complaint_subject">Тема обращения</label>
+                <input type="text" id="ecSubject" class="input" required />
+              </div>
+              <div class="eservices-complaint__full">
+                <label class="label" for="ecMessage" data-i18n="eservices_complaint_message">Текст жалобы</label>
+                <textarea id="ecMessage" class="input eservices-complaint__textarea" rows="4" required></textarea>
+              </div>
+            </div>
+            <button type="submit" class="btn btn--primary" data-i18n="eservices_complaint_submit">Отправить жалобу</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Личный кабинет -->
+    <section id="cabinet" class="section" hidden aria-labelledby="cabinet-title">
+      <div class="container">
+        <h2 id="cabinet-title"><i class="fa-solid fa-user" aria-hidden="true"></i> <span data-i18n="cabinet_h2">Личный кабинет</span></h2>
+        <p class="section__desc" data-i18n="cabinet_desc">Войдите по имени, чтобы открыть профиль, уведомления и документы. Регистрация не требуется.</p>
+
+        <div id="cabinetLogin" class="card card--narrow">
+          <h3 class="card__title" data-i18n="login_h3">Вход</h3>
+          <label class="label" for="loginName" data-i18n="login_name_lbl">Ваше имя</label>
+          <input type="text" id="loginName" class="input" data-i18n-placeholder="login_name_ph" placeholder="Например: Айгуль Асанова" autocomplete="name" />
+          <button type="button" class="btn btn--primary" id="btnLogin" data-i18n="btn_enter">Войти</button>
+        </div>
+
+        <div id="cabinetDashboard" hidden></div>
+      </div>
+    </section>
+
+    <!-- Пенсионные накопления -->
+    <section id="savings" class="section" hidden aria-labelledby="savings-title">
+      <div class="container container--wide savings-portal">
+        <header class="savings-portal__hero">
+          <div class="savings-portal__hero-text">
+            <p class="savings-portal__badge"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> <span data-i18n="sav_badge">Официальный сервис · Соцфонд КР</span></p>
+            <h2 id="savings-title" data-i18n="sav_title">Пенсионные накопления</h2>
+            <p class="savings-portal__lead" data-i18n="sav_lead">Управляйте накоплениями, рассчитывайте будущую пенсию и скачивайте выписку — онлайн, как на портале госуслуг.</p>
+          </div>
+          <div class="savings-portal__hero-actions">
+            <button type="button" class="btn btn--primary" id="savBtnCalc"><i class="fa-solid fa-calculator" aria-hidden="true"></i> <span data-i18n="sav_btn_calc">Рассчитать</span></button>
+            <button type="button" class="btn btn--outline" id="savBtnPdf"><i class="fa-solid fa-file-pdf" aria-hidden="true"></i> <span data-i18n="sav_btn_pdf">Скачать выписку PDF</span></button>
+            <button type="button" class="btn btn--outline" id="savBtnStatus"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i> <span data-i18n="sav_btn_status">Проверить статус</span></button>
+          </div>
+        </header>
+
+        <div class="savings-portal__stats" id="savStats">
+          <article class="sav-stat glass">
+            <i class="fa-solid fa-wallet sav-stat__icon" aria-hidden="true"></i>
+            <p class="sav-stat__lbl" data-i18n="sav_stat_balance">Текущие накопления</p>
+            <p class="sav-stat__val" id="savStatBalance" data-count="0">0 сом</p>
+          </article>
+          <article class="sav-stat glass">
+            <i class="fa-solid fa-coins sav-stat__icon" aria-hidden="true"></i>
+            <p class="sav-stat__lbl" data-i18n="sav_stat_monthly">Ежемесячные отчисления</p>
+            <p class="sav-stat__val" id="savStatMonthly" data-count="0">0 сом</p>
+          </article>
+          <article class="sav-stat glass">
+            <i class="fa-solid fa-chart-line sav-stat__icon" aria-hidden="true"></i>
+            <p class="sav-stat__lbl" data-i18n="sav_stat_total">Прогноз к пенсии</p>
+            <p class="sav-stat__val" id="savStatTotal" data-count="0">0 сом</p>
+          </article>
+          <article class="sav-stat glass">
+            <i class="fa-solid fa-hand-holding-dollar sav-stat__icon" aria-hidden="true"></i>
+            <p class="sav-stat__lbl" data-i18n="sav_stat_pension">Накопительная часть пенсии</p>
+            <p class="sav-stat__val" id="savStatPension" data-count="0">0 сом</p>
+          </article>
+        </div>
+
+        <div class="savings-portal__grid">
+          <div class="savings-portal__main">
+            <div class="card glass sav-calc-card">
+              <h3 class="card__title"><i class="fa-solid fa-sliders" aria-hidden="true"></i> <span data-i18n="sav_calc_title">Калькулятор накоплений</span></h3>
+              <form id="savCalcForm" class="sav-calc-form" novalidate>
+                <div class="sav-calc-form__grid">
+                  <div>
+                    <label class="label" for="savSalary" data-i18n="sav_lbl_salary">Ежемесячная зарплата (сом)</label>
+                    <input type="number" id="savSalary" class="input" min="5000" step="500" value="45000" required />
+                    <p class="sav-calc-hint" id="savMonthlyHint" aria-live="polite"></p>
+                  </div>
+                  <div>
+                    <label class="label" for="savTariff" data-i18n="sav_lbl_tariff">Категория работодателя</label>
+                    <select id="savTariff" class="input">
+                      <option value="reduced" data-i18n="sav_tariff_reduced">Льготный тариф 12,25% (с 01.08.2024)</option>
+                      <option value="standard" data-i18n="sav_tariff_standard">Общий тариф 27,25%</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="label" for="savGender" data-i18n="sav_lbl_gender">Пол</label>
+                    <select id="savGender" class="input">
+                      <option value="m" data-i18n="sav_gender_m">Мужской (пенсионный возраст 63 года)</option>
+                      <option value="f" data-i18n="sav_gender_f">Женский (пенсионный возраст 58 лет)</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="label" for="savExp" data-i18n="sav_lbl_exp">Стаж работы (лет)</label>
+                    <input type="number" id="savExp" class="input" min="0" max="50" step="0.5" value="12" required />
+                  </div>
+                  <div>
+                    <label class="label" for="savAge" data-i18n="sav_lbl_age">Ваш возраст (лет)</label>
+                    <input type="number" id="savAge" class="input" min="18" max="70" value="42" required />
+                  </div>
+                  <div class="sav-calc-form__full sav-gnpf-rate">
+                    <p class="sav-gnpf-rate__title" data-i18n="sav_gnpf_title">Отчисления в ГНПФ (накопительная часть)</p>
+                    <p class="sav-calc-hint" data-i18n="sav_gnpf_law">По закону КР: 2% от начисленной зарплаты удерживает работник в Государственный накопительный пенсионный фонд (ст. 9 Закона о тарифах).</p>
+                  </div>
+                  <div class="sav-calc-form__full">
+                    <label class="label" for="savCurrent" data-i18n="sav_lbl_current">Текущие накопления (сом)</label>
+                    <input type="number" id="savCurrent" class="input" min="0" step="1000" value="0" required />
+                    <p class="sav-calc-hint" data-i18n="sav_current_hint">Заполняется автоматически по 2% и стажу (с индексацией, демо) или из кабинета.</p>
+                  </div>
+                </div>
+                <div class="sav-calc-form__actions">
+                  <button type="submit" class="btn btn--primary"><i class="fa-solid fa-play" aria-hidden="true"></i> <span data-i18n="sav_btn_run">Рассчитать</span></button>
+                  <button type="button" class="btn btn--outline" id="savFillCabinet"><i class="fa-solid fa-user" aria-hidden="true"></i> <span data-i18n="sav_btn_cabinet">Из кабинета</span></button>
+                </div>
+              </form>
+            </div>
+
+            <div class="card glass sav-result-card" id="savResultCard">
+              <h3 class="card__title"><i class="fa-solid fa-chart-pie" aria-hidden="true"></i> <span data-i18n="sav_result_title">Результаты расчёта</span></h3>
+              <div id="savLegalBreakdown" class="sav-legal-breakdown" aria-live="polite"></div>
+              <div class="sav-progress">
+                <div class="sav-progress__head">
+                  <span data-i18n="sav_progress_lbl">Прогресс к цели накоплений</span>
+                  <strong id="savProgressPct">0%</strong>
+                </div>
+                <div class="sav-progress__bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="savProgressBar">
+                  <span class="sav-progress__fill" id="savProgressFill"></span>
+                </div>
+              </div>
+              <div class="sav-forecast" id="savForecast"></div>
+              <div class="sav-chart-wrap">
+                <canvas id="savChart" aria-label="График роста накоплений" role="img"></canvas>
+              </div>
+            </div>
+
+            <div class="card glass sav-account-card">
+              <div class="sav-account__head">
+                <h3 class="card__title"><i class="fa-solid fa-id-card" aria-hidden="true"></i> <span data-i18n="sav_account_title">Личный кабинет</span></h3>
+                <button type="button" class="btn btn--link btn--sm" data-nav="cabinet" data-i18n="sav_account_open">Полный кабинет →</button>
+              </div>
+              <div id="savAccountBody"></div>
+              <div class="table-wrap sav-table-wrap" id="savPaymentsWrap" hidden>
+                <h4 class="sav-table-title" data-i18n="sav_payments_title">История платежей и начислений</h4>
+                <table class="data-table" id="savPaymentsTable">
+                  <thead>
+                    <tr>
+                      <th data-i18n="th_contrib_date">Дата</th>
+                      <th data-i18n="th_contrib_emp">Работодатель</th>
+                      <th data-i18n="th_contrib_sum">Сумма</th>
+                      <th data-i18n="sav_th_type">Тип</th>
+                    </tr>
+                  </thead>
+                  <tbody id="savPaymentsBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <aside class="savings-portal__aside">
+            <div class="card glass sav-notify-card">
+              <h3 class="card__title"><i class="fa-solid fa-bell" aria-hidden="true"></i> <span data-i18n="sav_notify_title">Уведомления</span></h3>
+              <ul class="sav-notify-list" id="savNotifyList"></ul>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Онлайн запись -->
+    <section id="booking" class="section" hidden aria-labelledby="booking-title">
+      <div class="container">
+        <h2 id="booking-title"><i class="fa-solid fa-calendar-check" aria-hidden="true"></i> <span data-i18n="booking_title">Подать заявку / запись на приём</span></h2>
+        <p class="section__desc" data-i18n="booking_desc">Все поля обязательны. После отправки вы получите уникальный номер заявки.</p>
+        <form id="bookingForm" class="card card--narrow">
+          <label class="label" for="bfName" data-i18n="bf_name">Имя</label>
+          <input type="text" id="bfName" class="input" required data-i18n-placeholder="bf_name_ph" placeholder="ФИО" autocomplete="name" />
+
+          <label class="label" for="bfService" data-i18n="bf_service">Услуга</label>
+          <select id="bfService" class="input" required>
+            <option value="" data-i18n="ph_select">— Выберите —</option>
+            <option value="pension" data-i18n="svc_pension">Пенсия</option>
+            <option value="benefit" data-i18n="svc_benefit">Пособие</option>
+            <option value="certificate" data-i18n="svc_cert">Справка</option>
+            <option value="consult" data-i18n="svc_consult">Консультация</option>
+          </select>
+
+          <div id="bookingStaffInfo" class="booking-staff" hidden>
+            <p class="booking-staff__row">
+              <span class="booking-staff__lbl" data-i18n="booking_lbl_cabinet">Кабинет / окно:</span>
+              <span id="bookingStaffCabinet" class="booking-staff__val"></span>
+            </p>
+            <p class="booking-staff__row">
+              <span class="booking-staff__lbl" data-i18n="booking_lbl_employee">Специалист:</span>
+              <span id="bookingStaffName" class="booking-staff__val"></span>
+            </p>
+          </div>
+
+          <label class="label" for="bfDate" data-i18n="bf_date">Дата</label>
+          <input type="date" id="bfDate" class="input" required />
+
+          <p class="booking-time-hint section__desc" data-i18n="booking_time_hint">Время приёма: с 08:30 до 17:00.</p>
+          <label class="label" for="bfTime" data-i18n="bf_time">Время</label>
+          <input type="time" id="bfTime" class="input" required min="08:30" max="17:00" step="300" />
+
+          <button type="submit" class="btn btn--primary" data-i18n="btn_submit_app">Отправить заявку</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- 4. Статус заявки + общая очередь -->
+    <section id="status" class="section" hidden aria-labelledby="status-title">
+      <div class="container container--wide">
+        <h2 id="status-title"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i> <span data-i18n="status_title">Проверка статуса заявки</span></h2>
+        <p class="section__desc" data-i18n="status_desc">Ниже — полный список всех в очереди. Для одной заявки введите номер: SF-2026-1234 или 4 цифры.</p>
+
+        <div class="card status-queue-board">
+          <div class="status-queue-board__head">
+            <h3 class="card__title"><i class="fa-solid fa-users-line" aria-hidden="true"></i> <span data-i18n="status_all_queue_title">Электронная очередь</span></h3>
+            <p id="statusQueueCount" class="status-queue-count" aria-live="polite"></p>
+          </div>
+          <p class="section__desc status-queue-board__desc" data-i18n="status_all_queue_desc">
+            Все оформленные заявки в порядке даты и времени приёма (демо).
+          </p>
+          <div id="statusQueueList" class="table-wrap table-wrap--status-queue"></div>
+        </div>
+
+        <div class="card card--narrow status-lookup-card">
+          <label class="label" for="statusId" data-i18n="status_id_lbl">Номер заявки</label>
+          <div class="input-row">
+            <input type="text" id="statusId" class="input" data-i18n-placeholder="status_id_ph" placeholder="SF-2026-1234" autocomplete="off" />
+            <button type="button" class="btn btn--primary" id="btnStatusCheck" data-i18n="btn_find">Найти</button>
+          </div>
+          <div id="statusResult" class="status-result" role="region" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Документы (wizard) -->
+    <section id="documents" class="section" hidden aria-labelledby="documents-title">
+      <div class="container">
+        <h2 id="documents-title"><i class="fa-solid fa-folder-open" aria-hidden="true"></i> <span data-i18n="documents_title">Список документов</span></h2>
+        <p class="section__desc" data-i18n="documents_desc">Выберите тип услуги — мы покажем документы по шагам.</p>
+
+        <div class="card wizard">
+          <ol class="wizard__steps" data-i18n-aria-label="wizard_steps_aria" aria-label="Шаги">
+            <li class="wizard__step active" data-wstep="1"><span>1</span> <span data-i18n="wiz_step_1">Тип</span></li>
+            <li class="wizard__step" data-wstep="2"><span>2</span> <span data-i18n="wiz_step_2">Список</span></li>
+            <li class="wizard__step" data-wstep="3"><span>3</span> <span data-i18n="wiz_step_3">Советы</span></li>
+          </ol>
+
+          <div class="wizard__panel active" id="wPanel1">
+            <label class="label" for="wType" data-i18n="w_type_lbl">Тип услуги</label>
+            <select id="wType" class="input">
+              <option value="" data-i18n="ph_select">— Выберите —</option>
+              <option value="pension" data-i18n="svc_pension">Пенсия</option>
+              <option value="benefit" data-i18n="svc_benefit">Пособие</option>
+              <option value="certificate" data-i18n="svc_cert">Справка</option>
+            </select>
+            <div class="wizard__actions">
+              <button type="button" class="btn btn--primary" id="wNext1" disabled data-i18n="w_next">Далее</button>
+            </div>
+          </div>
+
+          <div class="wizard__panel" id="wPanel2" hidden>
+            <h3 class="wizard__subtitle" id="wDocTitle" data-i18n="w_docs_h">Документы</h3>
+            <ul class="doc-list" id="wDocList"></ul>
+            <div class="wizard__actions">
+              <button type="button" class="btn btn--outline" id="wBack2" data-i18n="w_back">Назад</button>
+              <button type="button" class="btn btn--primary" id="wNext2" data-i18n="w_next">Далее</button>
+            </div>
+          </div>
+
+          <div class="wizard__panel" id="wPanel3" hidden>
+            <h3 class="wizard__subtitle" data-i18n="w_before_h">Перед визитом</h3>
+            <ul class="doc-list" id="wTipsList"></ul>
+            <div class="wizard__actions">
+              <button type="button" class="btn btn--outline" id="wBack3" data-i18n="w_back">Назад</button>
+              <button type="button" class="btn btn--primary" data-nav="booking" data-i18n="w_book_btn">Записаться</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. AI-консультант -->
+    <section id="ai" class="section" hidden aria-labelledby="ai-title">
+      <div class="container">
+        <h2 id="ai-title"><i class="fa-solid fa-robot" aria-hidden="true"></i> <span data-i18n="ai_title">AI-консультант</span></h2>
+        <p class="section__desc" data-i18n="ai_desc">Вопросы о социальном фонде КР. Ответы носят справочный характер.</p>
+        <div class="card chat">
+          <div id="chatMessages" class="chat__messages" role="log" aria-live="polite"></div>
+          <div id="chatLoading" class="chat__loading" hidden><span class="loading-dots"></span> <span data-i18n="chat_loading">Загрузка...</span></div>
+          <div class="chat__chips">
+            <button type="button" class="chip" data-i18n-q="chip_q1">Как оформить пенсию?</button>
+            <button type="button" class="chip" data-i18n-q="chip_q2">Документы для пособия</button>
+            <button type="button" class="chip" data-i18n-q="chip_q3">Статус заявки</button>
+          </div>
+          <div class="chat__input-row">
+            <input type="text" id="chatInput" class="input" data-i18n-placeholder="chat_ph" placeholder="Ваш вопрос..." maxlength="2000" autocomplete="off" />
+            <button type="button" class="btn btn--primary" id="chatSend" data-i18n="chat_send">Отправить</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. Админ -->
+    <section id="admin" class="section" hidden aria-labelledby="admin-title">
+      <div class="container container--wide">
+        <h2 id="admin-title"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> <span data-i18n="admin_title">Админ-панель</span></h2>
+        <p class="section__desc" data-i18n="admin_desc">Просмотр заявок и смена статуса. Доступ по паролю (демо).</p>
+
+        <div id="adminGate" class="card card--narrow">
+          <label class="label" for="adminPass" data-i18n="admin_pass_lbl">Пароль администратора</label>
+          <input type="password" id="adminPass" class="input" data-i18n-placeholder="admin_pass_ph" placeholder="Демо: admin" autocomplete="off" />
+          <button type="button" class="btn btn--primary" id="btnAdminLogin" data-i18n="admin_enter">Войти</button>
+        </div>
+
+        <div id="adminPanel" hidden>
+          <div class="admin-toolbar card">
+            <label class="label" for="adminFilter" data-i18n="admin_filter_lbl">Фильтр по услуге</label>
+            <select id="adminFilter" class="input input--inline">
+              <option value="" data-i18n="admin_all_svc">Все услуги</option>
+              <option value="pension" data-i18n="svc_pension">Пенсия</option>
+              <option value="benefit" data-i18n="svc_benefit">Пособие</option>
+              <option value="certificate" data-i18n="svc_cert">Справка</option>
+              <option value="consult" data-i18n="svc_consult">Консультация</option>
+            </select>
+            <button type="button" class="btn btn--outline" id="btnAdminRefresh" data-i18n="admin_refresh">Обновить</button>
+          </div>
+          <div id="adminTableWrap" class="card table-wrap"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <span class="footer__brand"><i class="fa-solid fa-hand-holding-heart" aria-hidden="true"></i> <span data-i18n="footer_brand">Помощник СоцФонда</span></span>
+      <p class="footer__note" data-i18n="footer_note">Учебный MVP+. Данные в браузере (LocalStorage).</p>
+      <p class="footer__copy" data-i18n="footer_copy">© 2026</p>
+    </div>
+  </footer>
+
+  <!-- Модальное окно: успешная заявка -->
+  <div id="bookingSuccessModal" class="modal" role="presentation" hidden>
+    <div class="modal__backdrop" id="bookingModalBackdrop" aria-hidden="true"></div>
+    <div
+      class="modal__dialog card"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="bookingModalTitle"
+      aria-describedby="bookingModalText bookingModalStaff"
+    >
+      <div class="modal__icon-wrap" aria-hidden="true">
+        <i class="fa-solid fa-circle-check modal__icon"></i>
+      </div>
+      <h3 id="bookingModalTitle" class="modal__title" data-i18n="booking_modal_title">Заявка создана</h3>
+      <p id="bookingModalText" class="modal__text"></p>
+      <p id="bookingModalStaff" class="modal__text modal__text--staff" hidden></p>
+      <button type="button" class="btn btn--primary modal__btn" id="bookingModalClose" data-i18n="booking_modal_btn">Понятно</button>
+    </div>
+  </div>
+
+  <div id="toastRoot" class="toast-root" aria-live="polite"></div>
+  <div id="globalLoader" class="global-loader" hidden aria-hidden="true">
+    <div class="global-loader__spinner"></div>
+  </div>
+
+  <script src="booking-catalog.js"></script>
+  <script src="script.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.10/pdfmake.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.10/vfs_fonts.js"></script>
+  <script src="savings-portal.js"></script>
+  <script src="portal-ext.js"></script>
+</body>
+</html>
